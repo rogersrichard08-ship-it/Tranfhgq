@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Phase 3: Primitive Definitions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Phase 4: Validation Blueprints
+    function isValidPatientTransfer(data) {
+      return data.keys().hasAll(['id', 'patientName', 'status', 'createdAt', 'userId']) 
+        && data.id is string && data.id.size() <= 128
+        && data.patientName is string && data.patientName.size() <= 300
+        && data.status is string && data.status.size() <= 100
+        && data.createdAt is timestamp
+        && data.userId == request.auth.uid
+        // Optional fields size enforcement
+        && (!('medicalNotes' in data) || (data.medicalNotes is string && data.medicalNotes.size() <= 5000))
+        && (!('diagnosis' in data) || (data.diagnosis is string && data.diagnosis.size() <= 1000))
+        && (!('specialty' in data) || (data.specialty is string && data.specialty.size() <= 500));
+    }
+
+    match /transfers/{transferId} {
+      // 3. Path Variable Hardening
+      allow get: if isVerified() && isOwner(existing().userId) && isValidId(transferId);
+      
+      // 8. Secure List Queries
+      allow list: if isVerified() && resource.data.userId == request.auth.uid;
+
+      allow create: if isVerified() 
+        && isValidId(transferId)
+        && isValidPatientTransfer(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if isVerified()
+        && isOwner(existing().userId)
+        && isValidId(transferId)
+        && isValidPatientTransfer(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && (
+          // Allow all fields to be updated by owner as long as it's valid
+          true
+        );
+
+      allow delete: if isVerified() && isOwner(existing().userId) && isValidId(transferId);
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "PatientTransfer": {
+      "title": "Patient Transfer",
+      "description": "Represents a patient transfer record in the system.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "recordType": { "type": "string" },
+        "patientName": { "type": "string" },
+        "residentMunicipality": { "type": "string" },
+        "diagnosis": { "type": "string" },
+        "specialty": { "type": "string" },
+        "ambulanceType": { "type": "string" },
+        "origin": { "type": "string" },
+        "destination": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "patientAge": { "type": "string" },
+        "medicalNotes": { "type": "string" },
+        "emergencyContact": { "type": "string" },
+        "allergies": { "type": "string" },
+        "chronicDiseases": { "type": "string" },
+        "routineMedications": { "type": "string" },
+        "departureTime": { "type": "string", "format": "date-time" },
+        "arrivalTimeAtDestination": { "type": "string", "format": "date-time" },
+        "returnTimeAtBase": { "type": "string", "format": "date-time" },
+        "receivingProfessional": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "role": { "type": "string" },
+            "timestamp": { "type": "string", "format": "date-time" }
+          }
+        },
+        "professionalClearance": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "timestamp": { "type": "string", "format": "date-time" }
+          }
+        },
+        "cancellationReason": { "type": "string" },
+        "cancellationNotes": { "type": "string" },
+        "userId": { "type": "string", "description": "Owner of the record" }
+      },
+      "required": ["id", "patientName", "status", "createdAt", "userId"]
+    }
+  },
+  "firestore": {
+    "transfers": {
+      "schema": "PatientTransfer",
+      "description": "Collection of patient transfers."
+    }
+  }
+}

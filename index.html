@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3063/3063176.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>FluxoMed Transfere</title>
+    <meta name="description" content="Aplicativo para gestão de transferências e contra-referência de pacientes extra-hospitalares, controle de horários e liberações médicas." />
+    <meta property="og:title" content="FluxoMed Transfere" />
+    <meta property="og:description" content="Aplicativo para gestão de transferências e contra-referência de pacientes extra-hospitalares, controle de horários e liberações médicas." />
+  </head>
+  <body>
+    <div id="root">
+      <div id="initial-loader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: sans-serif; background: #f8fafc; z-index: 9999;">
+        <div style="width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top: 4px solid #2563eb; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px;"></div>
+        <h1 style="color: #1e293b; font-size: 1.5rem; margin: 0 0 10px 0;">FluxoMed</h1>
+        <p style="color: #64748b; font-size: 1rem; margin: 0 0 20px 0; text-align: center; padding: 0 20px;">Carregando sistema...<br>Se demorar, clique no botão abaixo.</p>
+        <button onclick="window.location.reload();" style="padding: 12px 24px; background: #2563eb; color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;">
+          Recarregar App
+        </button>
+      </div>
+    </div>
+    <style>
+      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      console.log('App initialization script triggered');
+      // Clear legacy service workers that might cause "Page Not Found" loops
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for(let registration of registrations) {
+            registration.unregister();
+            console.log('ServiceWorker unregistered');
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,11 @@
+{
+  "name": "FluxoMed Transfere",
+  "description": "Aplicativo para gestão de transferências e contra-referência de pacientes extra-hospitalares, controle de horários e liberações médicas.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
